@@ -4,6 +4,7 @@
 
 #include <queue>
 #include <vector>
+#include <chrono>
 
 class CostcoSimulatorApp : public SubApp
 {
@@ -18,7 +19,7 @@ public:
 
 private:
 	void HandleInput(char p_Input) override;
-	
+
 	void AllocateQueues();
 
 	void AddCustomerToQueue();
@@ -27,11 +28,19 @@ private:
 
 	void RenderGUI() const;
 
+	void StartNewFrame();
+
+	float GetElapsedFrameTime() const;
+
 private:
-	size_t m_SecondsLeft;
-	size_t m_NumOfCashiers;
+	size_t m_SecondsLeft{ 0.f };
+	size_t m_NumOfCashiers{ 0ui64 };
 
 	std::vector<std::queue<Customer>> m_QueueList;
+	std::chrono::time_point<std::chrono::high_resolution_clock> m_FrameBeginTime;
+
+private:
+	static constexpr const float _MIN_FRAME_TIME_SECONDS{ 0.1f };
 	
 };
 

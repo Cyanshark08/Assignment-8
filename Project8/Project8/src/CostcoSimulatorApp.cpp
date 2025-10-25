@@ -2,12 +2,13 @@
 #include "Input.h"
 
 CostcoSimulatorApp::CostcoSimulatorApp()
-{
-}
+	: SubApp(EAppID::CostcoSimulatorApp),
+	m_QueueList()
+{}
 
 void CostcoSimulatorApp::Run()
 {
-	m_SecondsLeft = Input::inputInteger("\n\tInput length of simulation (1..378000) in seconds: ", 1, 378000);
+	m_SecondsLeft = Input::inputInteger("\n\tInput length of simulation (1..37800) in seconds: ", 1, 37800);
 	m_NumOfCashiers = Input::inputInteger("\n\tInput the number of cash registers (1..13): ", 1, 13);
 	
 	AllocateQueues();
@@ -16,7 +17,11 @@ void CostcoSimulatorApp::Run()
 	{
 		UpdateQueues();
 		AddCustomerToQueue();
+		StartNewFrame();
 		RenderGUI();
+
+		//Wait until the minimum time interval has been passed
+		while (GetElapsedFrameTime() < _MIN_FRAME_TIME_SECONDS);
 	} 
 	while (--m_SecondsLeft);
 }
@@ -68,5 +73,17 @@ void CostcoSimulatorApp::UpdateQueues()
 
 void CostcoSimulatorApp::RenderGUI() const
 {
-	
+	printf("\n\tSimulation Settings : | Total Time   = %d | Number of Registers = %d |");
+	printf("\n\tSimulation Overlay  : | Elapsed Time = %d | Customers Served = %d    |");
+}
+
+void CostcoSimulatorApp::StartNewFrame()
+{
+	m_FrameBeginTime = std::chrono::high_resolution_clock::now();
+}
+
+float CostcoSimulatorApp::GetElapsedFrameTime() const
+{
+	std::chrono::duration<float> elapsedTime = std::chrono::high_resolution_clock::now() - m_FrameBeginTime;
+	return elapsedTime.count();
 }
