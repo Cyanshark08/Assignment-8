@@ -3,7 +3,16 @@
 enum class EAppID
 {
 	InvalidApp = -1,
-	CostcoSimulatorApp = 2
+	WarApp,
+	EmergencyRoomApp,
+	CostcoSimulatorApp
+};
+
+enum class ESubAppState
+{
+	Initialization,
+	Running,
+	Exited
 };
 
 class SubApp
@@ -44,6 +53,20 @@ public:
 	*/
 	EAppID GetAppID() const;
 
+	/*
+	* Precondition: Must be initialized
+	*
+	* Postcondition: Returns m_State
+	*/
+	ESubAppState GetState() const;
+
+	/*
+	* Precondition: Must be initialized
+	*
+	* Postcondition: Sets m_State to p_State
+	*/
+	void SetState(ESubAppState p_State);
+
 private:
 	/*
 	* The Purpose of HandleInput() is to do varying things
@@ -60,6 +83,7 @@ private:
 	
 private:
 	EAppID m_AppID;
+	ESubAppState m_State;
 
 };
 

@@ -33,14 +33,15 @@ private:
 	float GetElapsedFrameTime() const;
 
 private:
-	size_t m_SecondsLeft{ 0.f };
+	size_t m_SecondsLeft{ 0 };
+	size_t m_TotalRunTime{ 0 };
 	size_t m_NumOfCashiers{ 0ui64 };
 
 	std::vector<std::queue<Customer>> m_QueueList;
 	std::chrono::time_point<std::chrono::high_resolution_clock> m_FrameBeginTime;
 
 private:
-	static constexpr const float _MIN_FRAME_TIME_SECONDS{ 0.1f };
+	static constexpr const float _MIN_FRAME_TIME_SECONDS{ 0.15f };
 	
 };
 

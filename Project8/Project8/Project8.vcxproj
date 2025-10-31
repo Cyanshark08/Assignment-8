@@ -123,14 +123,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\Patient.h" />
+    <ClInclude Include="src\EmergencyRoomApp.h" />
     <ClInclude Include="src\CostcoSimulatorApp.h" />
     <ClInclude Include="src\Application.h" />
     <ClInclude Include="src\Customer.h" />
     <ClInclude Include="src\ExceptionInterface.h" />
     <ClInclude Include="src\Input.h" />
     <ClInclude Include="src\SubApp.h" />
+    <ClInclude Include="src\WarApp.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\Patient.cpp" />
+    <ClCompile Include="src\EmergencyRoomApp.cpp" />
     <ClCompile Include="src\CostcoSimulatorApp.cpp" />
     <ClCompile Include="src\Application.cpp" />
     <ClCompile Include="src\Customer.cpp" />
@@ -138,6 +143,7 @@
     <ClCompile Include="src\Input.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\SubApp.cpp" />
+    <ClCompile Include="src\WarApp.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

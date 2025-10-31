@@ -1,7 +1,7 @@
 #pragma once
 #include "SubApp.h"
 
-enum class MainAppState
+enum class EMainAppState
 {
 	MainApp,
 	SubApp,
@@ -33,7 +33,7 @@ private:
 	void QueryState();
 
 private:
-	MainAppState m_State;
+	EMainAppState m_State;
 	EAppID m_CurrentSubApp;
 
 };

@@ -1,11 +1,9 @@
-#include <algorithm>
-#include "CalculationManager.h"
-
 /*
 * 
 * Collaborators:
 *  - Andrew Nguyen
 *  - Jaime Gutierrez
+*  - Daisy Mateo
 *  - Landon Mendoza
 * 
 * Date: 10/17/2025
