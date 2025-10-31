@@ -1,15 +1,17 @@
 /*
 * 
 * Collaborators:
-*  - Andrew Nguyen
-*  - Jaime Gutierrez
-*  - Daisy Mateo
-*  - Landon Mendoza
+*  -
+*  -
+*  -
+*  -
+*  -
+*  -
 * 
 * Date: 10/17/2025
 * 
+* Description: 
 *  
-* Project: Using Stacks for NQueens and postfix/infix arithmetic
 */
 
 #include "Application.h"
